@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Daftar Buah:</h2>
+  <!-- <ul id="daftar"></ul> -->
+   <table>
+    <thead>
+    <tr>
+        <th>no</th>
+        <th>nama</th>
+        <th>warna</th>
+    </tr>
+    </thead>
+    <tbody id="daftar">
+        
+    </tbody>
+
+   </table>
+  <script>
+     let buah = [{nama:"apel", warna:"merah"}, {nama:"mangga", warna:"kuning"}, {nama:"jeruk", warna:"orange"}];
+     buah.forEach( function(item, index) {
+        
+     console.log(item);
+     document.getElementById("daftar").innerHTML +=`
+     <tr>
+        <th>${index+1}</th>
+        <th>${item.nama}</th>
+        <th>${item.warna}</th>
+    </tr>`
+     
+        
+     });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajar dom</title>
+    <style>
+        .blue{
+            color: blue;
+        }
+        .red{
+            color: red;
+        }
+        .grey{
+            color: darkturquoise;
+        }
+        .wrn{
+            color: darkorange;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="judul" class="blue">Cekkk</h1>
+    <p class="teks">kata</p>
+    <button onclick="ubahwarna()">Ubah warna merah dan biru</button>
+    <button onclick="warna()"> ubah warna kuning</button>
+    <script src="index.js"></script>
+    <Script>
+        function ubahwarna() {
+            document.getElementById("judul").classList.toggle("red");
+            // document.getElementById("judul").classList.toggle("wrn");
+        }
+    </Script>
+</body>
+
+<!-- cara ubah elemen slector -->
+<!-- <script>
+ document.getElementById ("judul").innerText = "Breeee";
+ document.querySelector (".teks").innerText = "ubah ini"; 
+
+</script> -->
+ 
+</html>

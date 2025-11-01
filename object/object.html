@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>informasi kelas</h2>
+    <p id="ui"></p>
+    <script>
+        let data1=[
+        {
+            nama: "budi",
+            umur: "17",
+        },{
+            nama: "Ani",
+            umur: "16",
+        },{
+            nama: "Cici",
+            umur: "18",
+        }
+        ]
+        data1.forEach( function(item) {
+        
+     console.log(item);
+     document.getElementById("daftar").innerHTML +=`
+      <li>Nama: ${item.nama}, Umur: ${item.umur}</li>`
+     
+        
+     });
+        
+    //     document.getElementById("ui").innerHTML=`${data1[0].nama} -- ${data1[0].umur} <br> ${data1[1].nama} -- ${data1[1].umur} <br> ${data1[2].nama} -- ${data1[2].umur}`
+    //  <!-- <h2>data siswa</h2>
+    // <p  id= "look"> </p>
+    // <script>
+    //     let siswa={
+    //         nama: "jono",
+    //         kelas: "ipa 1",
+    //         asal: "nganjuk",
+    //     };
+    //     document.getElementById("look").innerHTML=siswa.nama; -->
+    <!-- // </script> -->
+</body>
+</html>

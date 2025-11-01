@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HITUNG DISKON</title>
+</head>
+<body>
+   <h1>  
+    <p style="text-align: center;">Hitung Diskon</p>
+   </h1> 
+    <label for="hb">harga barang</label><br/>
+    <input type="text" id="hb"><br/>
+    <label for="Diskon">Diskon</label><br/>
+    <input type="text" id="Diskon"><br/>
+    <button onclick="HD()">Hasil</button>
+    
+    <!-- <h1 id="hasil">Harga Total</h1> -->
+</body>
+<script>
+    function HD() {
+        
+    let hb = document.getElementById("hb").value; 
+    let Diskon = document.getElementById("Diskon").value;
+    let potongan = hb * (Diskon/100);
+    let total = hb - potongan;
+
+    
+    document.getElementById("hasil").textContent = "Harga Total : " + total;
+    }
+    
+</script>
+</html>

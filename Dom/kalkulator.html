@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+
+    <div class="card" style="width: 18rem;">
+  <div class="card-body">
+     <input id="screen" class="form-control form-control-lg" type="text" placeholder=".form-control-lg" aria-label=".form-control-lg example"readonly><br>
+    <button onclick="angkainput(1)" type="button" class="btn btn-outline-secondary">1</button>
+    <button onclick="angkainput(2)" type="button" class="btn btn-outline-secondary">2</button>
+    <button onclick="angkainput(3)" type="button" class="btn btn-outline-secondary">3</button>
+      <button onclick="operator( `+` )" type="button" class="btn btn-outline-secondary">+</button><br>
+    <button onclick="angkainput(4)" type="button" class="btn btn-outline-secondary">4</button>
+    <button onclick="angkainput(5)" type="button" class="btn btn-outline-secondary">5</button>
+    <button onclick="angkainput(6)" type="button" class="btn btn-outline-secondary">6</button>
+      <button onclick="operator( `-` )" type="button" class="btn btn-outline-secondary">-</button><br>
+    <button onclick="angkainput(7)" type="button" class="btn btn-outline-secondary">7</button>
+    <button onclick="angkainput(8)" type="button" class="btn btn-outline-secondary">8</button>
+    <button onclick="angkainput(9)" type="button" class="btn btn-outline-secondary">9</button>
+      <button onclick="operator( `*` )" type="button" class="btn btn-outline-secondary">*</button><br>
+     <button onclick="proses()" type="button" class="btn btn-outline-secondary">=</button>
+    <button onclick="angkainput(0)" type="button" class="btn btn-outline-secondary">0</button>
+    <button onclick="clearKLK()" type="button" class="btn btn-outline-secondary">C</button>
+    <button onclick="operator( `/` )" type="button" class="btn btn-outline-secondary">/</button><br>
+  
+   
+    
+   
+
+  </div>
+</div>
+   
+    
+    
+    
+
+<script>
+    let angka1 = "";
+    let angka2 = "";
+    let opr = "";
+    oprclick=false
+    function angkainput(angkaDariTombol) {
+        document.getElementById("screen").value += angkaDariTombol;
+        
+    }
+    function operator(inopr) {
+        angka1 = document.getElementById("screen").value;
+        opr = inopr;
+        oprclick=true
+         document.getElementById("screen").value += " "+opr+" ";
+    }
+    function proses() {
+        let layar = document.getElementById("screen").value;
+        let bagian= layar.split(opr);
+        angka1=bagian[0].trim();
+        angka2=bagian[1].trim();
+        let hasil = 0;
+        switch (opr) {
+            case "+":
+                hasil=parseInt(angka1) + parseInt(angka2);
+                break;
+            case "-":
+                hasil= parseInt(angka1) - parseInt(angka2);
+                break;
+            case "*":
+                hasil= parseInt(angka1) * parseInt(angka2);
+                break;
+            case "/":
+                if (parseFloat(angka2)==0){
+                    hasil="Eror";
+                }else{
+                hasil= parseInt(angka1) / parseInt(angka2);
+                }
+                break;
+           
+        
+                    }
+    document.getElementById("screen").value=hasil
+    }
+    function clearKLK() {
+        document.getElementById("screen").value="";
+        angka1="";
+        angka2="";
+        opr="";
+    }
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+
+</html>
